@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cloud from '../components/Cloud.astro';
+---
+<BaseLayout title="Page not found — Quacked In" description="Ducky wandered off the path. Let’s get you back to the pond." noindex>
+  <section class="not-found">
+    <Cloud class="ph-c1" />
+    <Cloud class="ph-c2" />
+    <div class="container" style="position:relative;z-index:2">
+      <img src="/images/ducky-tilt.webp" alt="Ducky tilting his head" width="640" height="640" />
+      <h1>Quack? This page wandered off.</h1>
+      <p>The link may be old, or Ducky may have hidden it under a lily pad.</p>
+      <a class="btn" href="/">Back to the pond</a>
+    </div>
+  </section>
+</BaseLayout>

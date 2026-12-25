@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cloud from '../components/Cloud.astro';
+import Icon from '../components/Icon.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
+import WaitlistSection from '../components/WaitlistSection.astro';
+import { SITE } from '../data/site';
+
+const faqs = [
+  {
+    q: 'What is Quacked In: Study Timer?',
+    a: 'Quacked In is a cozy study timer for iPhone. You pick a focus time, start a session, and Ducky earns marshmallows while you work. Spend them on upgrades, pond decorations, and a tiny world that grows alongside your study habit.',
+  },
+  {
+    q: 'How much does Quacked In cost?',
+    a: 'Quacked In is free to download on iPhone. There is no charge to start using the focus timer and Ducky’s world.',
+  },
+  {
+    q: 'Does Quacked In actually block distracting apps?',
+    a: 'On iPhone, Quacked In can use Apple’s Screen Time shield to cover the apps you choose during a focus session. It is a study aid, not a parental-control tool, and the shield always keeps honest exits: Back to focus and End focus early.',
+  },
+  {
+    q: 'Is Quacked In available on Android or iPad?',
+    a: 'Quacked In is being built for iPhone first. There is no Android version yet, and we are not advertising an iPad-specific experience right now.',
+  },
+  {
+    q: 'Do I need an account to use it?',
+    a: 'No. Quacked In is guest-first and playable without an account. You can start a focus session offline; an account is optional.',
+  },
+  {
+    q: 'When can I download Quacked In?',
+    a: 'Quacked In is not on the App Store yet. Join the waitlist and we’ll send you one email when it is ready to download.',
+  },
+  {
+    q: 'What happens to my waitlist email?',
+    a: `We store it on our own server only to send launch news. No spam, no selling data. Ask us to delete it any time at ${SITE.email}.`,
+  },
+];
+
+const appSchema = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/#faq`,
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title="Quacked In: Study Timer — a cozy study timer for iPhone"
+  description="Quacked In is a cozy study timer for iPhone. Focus, shield distracting apps with Screen Time, and turn every session into marshmallows that grow Ducky’s tiny pond world. Free to download."
+  softwareSchema={true}
+  jsonLd={[appSchema]}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Quacked In: Study Timer · for iPhone</span>
+        <h1 id="hero-title">
+          Focus better.<br />
+          <span class="h1-accent">Grow Ducky’s world.</span>
+        </h1>
+        <p class="hero-lede">
+          Quacked In turns your study sessions into a tiny, cozy world. Pick a focus time, let Ducky shield distracting apps on iPhone, and earn marshmallows for every session you finish — then spend them on upgrades, decorations, and a pond that feels like yours.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-lg" href="#waitlist">Join the waitlist <Icon name="arrow" /></a>
+          <a class="btn btn-ghost btn-lg" href="#how-it-works">See how it works</a>
+        </div>
+        <ul class="hero-trust" aria-label="Highlights">
+          <li><Icon name="check" /> Free to download</li>
+          <li><Icon name="check" /> iPhone Screen Time shield</li>
+          <li><Icon name="check" /> No account needed to start</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-label="Quacked In app previews on iPhone">
+        <Cloud class="hero-cloud-1" />
+        <Cloud class="hero-cloud-2" />
+        <Cloud class="hero-cloud-3" />
+        <span class="float-pill pill-a"><Icon name="sparkles" /> +105 bonus marshmallows</span>
+        <PhoneFrame
+          class="phone--main"
+          src="/images/world.webp"
+          alt="Quacked In running on iPhone: Ducky stands beside a blue pond with 120 marshmallows in the counter and a Focus button at the bottom."
+          eager
+        />
+        <PhoneFrame
+          class="phone--back"
+          src="/images/focus.webp"
+          alt="Quacked In focus-length picker on iPhone showing a 25 minute session with Done and Start focus buttons."
+        />
+        <span class="float-pill pill-b"><Icon name="timer" /> 25:00 · focus time</span>
+        <img class="hero-ducky" src="/images/ducky-wave.webp" alt="" width="640" height="640" fetchpriority="high" />
+      </div>
+    </div>
+    <svg class="hero-bottom" viewBox="0 0 1440 74" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,42 C180,82 340,8 560,40 C760,68 900,80 1080,40 C1230,8 1350,22 1440,44 L1440,74 L0,74 Z" fill="#fff8e8" />
+    </svg>
+  </section>
+
+  <section class="section section-roadmap" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>A little study adventure</span>
+        <h2 id="how-title">From “I’ll start in a minute” to a tiny world.</h2>
+        <p>Quacked In keeps the focus loop simple, gentle, and a little bit magical. Here’s what a session looks like.</p>
+      </div>
+
+      <div class="roadmap-board">
+        <svg class="roadmap-path" viewBox="0 0 1200 300" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M 130 150 C 260 40, 340 50, 440 150 S 660 270, 800 140 S 1010 22, 1080 140" stroke="#2f6280" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 16" opacity="0.55" />
+        </svg>
+
+        <div class="roadmap-stop">
+          <div class="stop-art stop-art--sky">
+            <img src="/images/ducky-hop.webp" alt="" width="640" height="640" loading="lazy" />
+            <span class="stop-num">1</span>
+          </div>
+          <div class="stop-card">
+            <h3>Pick your focus time</h3>
+            <p>Choose a quick 10-minute sprint or settle in for a longer deep-work block. It only takes a tap.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-stop">
+          <div class="stop-art stop-art--butter">
+            <img src="/images/ducky-flap.webp" alt="" width="640" height="640" loading="lazy" />
+            <span class="stop-num">2</span>
+          </div>
+          <div class="stop-card">
+            <h3>Lock in &amp; focus</h3>
+            <p>Start the timer. On iPhone, Quacked In can shield the apps you choose with Screen Time while you study.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-stop">
+          <div class="stop-art stop-art--mint">
+            <img src="/images/ducky-cheer.webp" alt="" width="640" height="640" loading="lazy" />
+            <span class="stop-num">3</span>
+          </div>
+          <div class="stop-card">
+            <h3>Ducky gathers marshmallows</h3>
+            <p>Finish a session and marshmallows land in your pouch. Ducky might keep pottering about while you’re away, too.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-stop">
+          <div class="stop-art stop-art--rose">
+            <img src="/images/ducky-wave.webp" alt="" width="640" height="640" loading="lazy" />
+            <span class="stop-num">4</span>
+          </div>
+          <div class="stop-card">
+            <h3>Grow your pond world</h3>
+            <p>Spend marshmallows on Ducky upgrades, pond touches, foundations, and cozy structures that make the place yours.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-footnote">
+        <img src="/images/ducky-cheek.webp" alt="" width="640" height="640" loading="lazy" />
+        <span>Every finished session makes Ducky’s little world a bit more alive.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-features" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Real focus tools, cozy package</span>
+        <h2 id="features-title">Built to help you focus. Dressed like a toybox.</h2>
+        <p>Under the feathers, Quacked In is a practical study timer with iPhone focus tools — wrapped in a world that makes you want to come back.</p>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-art feature-art--sky">
+          <Cloud class="cloud-svg cloud-a" />
+          <Cloud class="cloud-svg cloud-b" />
+          <img class="ducky-peek" src="/images/ducky-tilt.webp" alt="" width="640" height="640" loading="lazy" />
+          <PhoneFrame src="/images/focus.webp" alt="The Quacked In iPhone focus picker showing a 25 minute timer, 10m to 2h presets, and a Start focus button." />
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">01 · Focus timer</span>
+          <h3>A timer that fits the way you actually study</h3>
+          <p>Not every study session is a textbook Pomodoro. Pick the time that fits your task — from a tiny warm-up to a long stretch — and get a clear, calm timer that stays out of your way.</p>
+          <ul class="check-list">
+            <li><Icon name="check" /><span>Quick presets plus fine-tune controls in a tactile, chunky picker</span></li>
+            <li><Icon name="check" /><span>Bonus marshmallows for completing your session</span></li>
+            <li><Icon name="check" /><span>Works on its own as a simple iPhone study timer</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div class="feature-art feature-art--mint">
+          <Cloud class="cloud-svg cloud-a" />
+          <Cloud class="cloud-svg cloud-b" />
+          <img class="ducky-peek" src="/images/ducky-cheer.webp" alt="" width="640" height="640" loading="lazy" />
+          <PhoneFrame src="/images/focusrun.webp" alt="Quacked In on iPhone during a focus session: Ducky sits by the pond while a 10:00 countdown pill runs at the bottom." />
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">02 · Screen Time shield</span>
+          <h3>Distracting apps can wait their turn</h3>
+          <p>When you start a focus session, Quacked In can use iPhone’s Screen Time shield to cover the apps you’d rather not open while you study. Ducky keeps watch so you can stay with your notes.</p>
+          <ul class="check-list">
+            <li><Icon name="check" /><span>Choose which distracting apps to shield while focusing</span></li>
+            <li><Icon name="check" /><span>Uses Apple’s Screen Time framework on iPhone — no sketchy workarounds</span></li>
+            <li><Icon name="check" /><span>Honest exits always stay available: Back to focus or End focus early</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-art feature-art--cream">
+          <Cloud class="cloud-svg cloud-a" />
+          <Cloud class="cloud-svg cloud-b" />
+          <img class="ducky-peek" src="/images/ducky-flap.webp" alt="" width="640" height="640" loading="lazy" />
+          <PhoneFrame src="/images/shop.webp" alt="Quacked In Ducky upgrades screen on iPhone showing 120 marshmallows, Busy Beak for 40, Handy Wing for 55, and Quick Waddle for 45." />
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">03 · Marshmallows &amp; upgrades</span>
+          <h3>Focus earns marshmallows. Marshmallows grow Ducky.</h3>
+          <p>Every finished session rewards you with marshmallows. Spend them on Ducky upgrades like Busy Beak, Handy Wing, and Quick Waddle, or invest in pond upgrades, structures, decorations, and the Marshmallow Cart.</p>
+          <ul class="check-list">
+            <li><Icon name="check" /><span>Ducky upgrades that boost marshmallow income and build speed</span></li>
+            <li><Icon name="check" /><span>The Marshmallow Cart keeps producing between focus sessions</span></li>
+            <li><Icon name="check" /><span>Build foundations, walls, roofs, beds, and cozy touches by the pond</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div class="feature-art feature-art--rose">
+          <Cloud class="cloud-svg cloud-a" />
+          <Cloud class="cloud-svg cloud-b" />
+          <img class="ducky-peek" src="/images/ducky-hop.webp" alt="" width="640" height="640" loading="lazy" />
+          <PhoneFrame src="/images/roadmap.webp" alt="Quacked In Journey roadmap on iPhone: Chapter 1 storybook path with completed quests First light and A small harvest." />
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">04 · A world with memory</span>
+          <h3>Your progress becomes a place you can visit</h3>
+          <p>Quests, chapters, achievements, and a storybook roadmap turn your study habit into something you can see. Ducky remembers what you built, and catches you up on what happened while you were gone.</p>
+          <ul class="check-list">
+            <li><Icon name="check" /><span>Storybook chapters and quests that guide your next session</span></li>
+            <li><Icon name="check" /><span>Achievement badges for focus milestones and pond progress</span></li>
+            <li><Icon name="check" /><span>“While you were away” catch-up when you come back after a break</span></li>
+          </ul>
+          <a class="feature-link" href="/features/">Explore all the features <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Quacked In at a glance">
+    <div class="container trust-strip-inner">
+      <span class="trust-item"><Icon name="phone" /> Made for iPhone</span>
+      <span class="trust-item"><Icon name="shield" /> Screen Time shield</span>
+      <span class="trust-item"><Icon name="sparkles" /> Cozy idle world</span>
+      <span class="trust-item"><Icon name="heart" /> Free to download</span>
+      <span class="trust-item"><Icon name="lock" /> Guest-first, no account needed</span>
+    </div>
+  </section>
+
+  <WaitlistSection source="home_waitlist" />
+
+  <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Good to know</span>
+        <h2 id="faq-title">Questions before you dive in?</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary>{faq.q}</summary>
+            <div class="faq-answer"><p>{faq.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

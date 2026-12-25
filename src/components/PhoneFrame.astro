@@ -1,0 +1,22 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  eager?: boolean;
+}
+const { src, alt, class: className = "", eager = false } = Astro.props;
+---
+<div class={`phone ${className}`}>
+  <div class="phone-screen">
+    <img
+      src={src}
+      alt={alt}
+      width="828"
+      height="1792"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+      decoding="async"
+    />
+  </div>
+</div>

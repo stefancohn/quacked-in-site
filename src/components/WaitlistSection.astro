@@ -1,0 +1,46 @@
+---
+import Cloud from './Cloud.astro';
+import Icon from './Icon.astro';
+import WaitlistForm from './WaitlistForm.astro';
+
+interface Props {
+  id?: string;
+  source?: string;
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  showDuckies?: boolean;
+}
+const {
+  id = 'waitlist',
+  source = 'home_waitlist',
+  eyebrow = 'Coming soon to iPhone',
+  heading = 'Be first at the pond.',
+  lede = 'Quacked In is getting ready for iPhone. Leave your email and we’ll send one friendly note when it’s ready to download.',
+  showDuckies = true,
+} = Astro.props;
+---
+<section class="section-waitlist" id={id} aria-labelledby={`${id}-title`}>
+  <div class="waitlist-clouds" aria-hidden="true">
+    <Cloud class="wc-1" />
+    <Cloud class="wc-2" />
+    <Cloud class="wc-3" />
+  </div>
+  <div class="container">
+    <div class="waitlist-card">
+      {showDuckies && (
+        <>
+          <img class="waitlist-ducky waitlist-ducky--left" src="/images/ducky-tilt.webp" alt="" width="640" height="640" loading="lazy" />
+          <img class="waitlist-ducky" src="/images/ducky-cheer.webp" alt="" width="640" height="640" loading="lazy" />
+        </>
+      )}
+      <span class="eyebrow"><span class="eyebrow-dot"></span>{eyebrow}</span>
+      <h2 id={`${id}-title`}>{heading}</h2>
+      <p>{lede}</p>
+      <WaitlistForm source={source} />
+      <p class="waitlist-note" style="margin-top:18px">
+        <Icon name="heart" class="inline-icon" /> Free to download on iPhone · No account needed to start
+      </p>
+    </div>
+  </div>
+</section>

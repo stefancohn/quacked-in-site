@@ -1,0 +1,13 @@
+{
+  "name": "Quacked In: Study Timer",
+  "short_name": "Quacked In",
+  "description": "A cozy study timer for iPhone. Focus, shield distractions, and grow Ducky’s tiny pond world.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff8e8",
+  "theme_color": "#c9e9fc",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

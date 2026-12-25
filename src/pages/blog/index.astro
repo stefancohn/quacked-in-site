@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cloud from '../../components/Cloud.astro';
+import PhoneFrame from '../../components/PhoneFrame.astro';
+import { SITE } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const schema = {
+  '@type': 'Blog',
+  '@id': `${SITE.url}/blog/#blog`,
+  name: 'Quacked In Study Blog',
+  description: 'Friendly, practical guides for focusing on your studies, putting your phone in its place, and building a study habit that sticks.',
+  url: `${SITE.url}/blog/`,
+  publisher: { '@id': `${SITE.url}/#organization` },
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    datePublished: post.data.pubDate.toISOString(),
+    url: `${SITE.url}/blog/${post.id}/`,
+  })),
+};
+---
+<BaseLayout
+  title="Study Blog — Quacked In: Study Timer"
+  description="Practical, friendly guides for focusing on your studies, cutting phone distractions, and building a study habit that actually sticks."
+  jsonLd={[schema, { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
+  ] }]}
+>
+  <section class="page-hero">
+    <Cloud class="ph-c1" />
+    <Cloud class="ph-c2" />
+    <div class="container" style="position:relative;z-index:2">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>The Quacked In blog</span>
+      <h1>Study smarter, scroll less,<br />and grow something nice.</h1>
+      <p>Friendly, practical guides for focusing on your studies, putting your phone in its place, and building a study habit that doesn’t feel like punishment.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--cream);">
+    <div class="container">
+      <div class="blog-grid">
+        {posts.map((post) => (
+          <a class="post-card" href={`/blog/${post.id}/`}>
+            <div class="post-card-media">
+              <PhoneFrame src="/images/focus.webp" alt="" />
+              <img class="ducky-mini" src="/images/ducky-wave.webp" alt="" width="640" height="640" loading="lazy" />
+            </div>
+            <div class="post-card-body">
+              <div class="post-meta">
+                <span class="tag">{post.data.category}</span>
+                <time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time>
+                <span>·</span>
+                <span>{post.data.readingTime}</span>
+              </div>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+              <span class="read-more">Read the guide →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div style="text-align:center; margin-top: 46px">
+        <p style="font-family: var(--font-display); font-weight:700; font-size:1.15rem; color: var(--ink)">
+          More study guides are on the way. Want a heads-up when a new one lands?
+        </p>
+        <a class="btn" href="/download/">Join the waitlist</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

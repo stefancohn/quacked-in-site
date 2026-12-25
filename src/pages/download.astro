@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cloud from '../components/Cloud.astro';
+import Icon from '../components/Icon.astro';
+import WaitlistSection from '../components/WaitlistSection.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="Download — Quacked In: Study Timer"
+  description="Quacked In: Study Timer is coming soon to iPhone. Join the waitlist and we’ll email you the moment it’s ready to download."
+  softwareSchema={true}
+>
+  <section class="page-hero">
+    <Cloud class="ph-c1" />
+    <Cloud class="ph-c2" />
+    <div class="container" style="position:relative;z-index:2">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>Download Quacked In</span>
+      <h1>Quacked In is almost ready for iPhone.</h1>
+      <p>We’re putting the finishing touches on Ducky’s pond. Join the waitlist below and we’ll send one email the moment Quacked In is available on the App Store.</p>
+    </div>
+  </section>
+
+  <WaitlistSection
+    id="waitlist"
+    source="download_page"
+    eyebrow="Coming soon to iPhone"
+    heading="Save your spot by the pond."
+    lede="Leave your email and we’ll send you the download link on launch day. No spam, ever."
+  />
+
+  <section class="section" style="background: var(--cream)">
+    <div class="container narrow">
+      <div class="panel-grid" style="grid-template-columns: repeat(3, 1fr)">
+        <div class="panel">
+          <div class="panel-icon"><Icon name="heart" /></div>
+          <h3>Free to download</h3>
+          <p>Quacked In will be free to download on iPhone. No account is needed to start focusing.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-icon"><Icon name="shield" /></div>
+          <h3>Made for iPhone</h3>
+          <p>Built around iPhone Screen Time so Ducky can shield distracting apps while you study.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-icon"><Icon name="mail" /></div>
+          <h3>One launch email</h3>
+          <p>We only email you when there’s something worth opening — starting with launch day.</p>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:30px; color:var(--ink-muted); font-size:.94rem">
+        Not on the App Store yet. Questions? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or visit <a href="/support/">Support</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

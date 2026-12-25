@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cloud from '../components/Cloud.astro';
+import Icon from '../components/Icon.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
+import { SITE } from '../data/site';
+---
+<BaseLayout
+  title="Press Kit — Quacked In: Study Timer"
+  description="Brand assets, app icon, screenshots, facts, and contact details for Quacked In: Study Timer press coverage."
+>
+  <section class="page-hero">
+    <Cloud class="ph-c1" />
+    <Cloud class="ph-c2" />
+    <div class="container" style="position:relative;z-index:2">
+      <span class="eyebrow"><span class="eyebrow-dot"></span>Press kit</span>
+      <h1>Press &amp; creator kit</h1>
+      <p>Everything you need to write about or show Quacked In: Study Timer.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--cream)">
+    <div class="container narrow">
+      <div class="legal-card">
+        <h2 style="margin-top:0">Quick facts</h2>
+        <table style="width:100%; border-collapse:separate; border-spacing:0; margin: 10px 0 28px; font-size:1rem">
+          <tbody>
+            <tr><td style="padding:9px 0; font-weight:700; width:180px">Name</td><td>Quacked In: Study Timer</td></tr>
+            <tr><td style="padding:9px 0; font-weight:700">Platform</td><td>iPhone (iOS)</td></tr>
+            <tr><td style="padding:9px 0; font-weight:700">Release</td><td>In development — coming soon; waitlist open now</td></tr>
+            <tr><td style="padding:9px 0; font-weight:700">Price</td><td>Free to download</td></tr>
+            <tr><td style="padding:9px 0; font-weight:700">What it is</td><td>A cozy study timer that turns focus sessions into marshmallows, Ducky upgrades, and a tiny pond world</td></tr>
+            <tr><td style="padding:9px 0; font-weight:700">Core features</td><td>Flexible focus timer, iPhone Screen Time shield, marshmallow economy, idle Marshmallow Cart, storybook roadmap, achievements, offline pond world</td></tr>
+            <tr><td style="padding:9px 0; font-weight:700">Maker</td><td>Stefan Cohn</td></tr>
+            <tr><td style="padding:9px 0; font-weight:700">Contact</td><td><a href={`mailto:${SITE.email}`}>{SITE.email}</a></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Short description</h2>
+        <p><strong>One line:</strong> Quacked In is a cozy study timer for iPhone that turns focused study sessions into marshmallows, upgrades, and a tiny world with Ducky.</p>
+        <p><strong>Short paragraph:</strong> Quacked In: Study Timer is a focus app for iPhone that makes studying feel a little more like play. Pick a focus time, optionally shield distracting apps with Apple’s Screen Time framework, and earn marshmallows while you work. Spend them on Ducky upgrades, a Marshmallow Cart, pond decorations, and a growing world you want to come back to.</p>
+
+        <h2>Brand colors</h2>
+        <div class="press-swatches">
+          <span class="swatch"><i style="background:#f8c93d"></i>Butter #F8C93D</span>
+          <span class="swatch"><i style="background:#123b45"></i>Deep teal #123B45</span>
+          <span class="swatch"><i style="background:#0b2b3a"></i>Ink #0B2B3A</span>
+          <span class="swatch"><i style="background:#9bd3f3"></i>Sky #9BD3F3</span>
+          <span class="swatch"><i style="background:#3d8dc8"></i>Blue #3D8DC8</span>
+          <span class="swatch"><i style="background:#fff8e8"></i>Cream #FFF8E8</span>
+        </div>
+        <p><strong>Display font:</strong> Comic Neue Bold (SIL Open Font License).</p>
+
+        <h2>App icon</h2>
+        <div class="press-kit-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 440px">
+          <div class="press-asset">
+            <img src="/images/app-icon.png" alt="Quacked In app icon" width="512" height="512" />
+            <a href="/images/app-icon.png" download>Download app icon PNG (512×512)</a>
+          </div>
+          <div class="press-asset">
+            <img src="/images/ducky-wave.webp" alt="Ducky waving" width="640" height="640" />
+            <a href="/images/ducky-wave.webp" download>Download Ducky cutout (WebP)</a>
+          </div>
+        </div>
+
+        <h2>Screenshots</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin: 16px 0 24px">
+          <PhoneFrame src="/images/world.webp" alt="Quacked In pond world screenshot" />
+          <PhoneFrame src="/images/focus.webp" alt="Quacked In focus timer screenshot" />
+          <PhoneFrame src="/images/shop.webp" alt="Quacked In Ducky upgrades screenshot" />
+          <PhoneFrame src="/images/roadmap.webp" alt="Quacked In storybook roadmap screenshot" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px">
+          <a class="btn btn-sm" href="/images/world.webp" download>World screenshot</a>
+          <a class="btn btn-sm" href="/images/focus.webp" download>Focus timer screenshot</a>
+          <a class="btn btn-sm" href="/images/shop.webp" download>Upgrades screenshot</a>
+          <a class="btn btn-sm" href="/images/roadmap.webp" download>Roadmap screenshot</a>
+          <a class="btn btn-sm" href="/images/ducky.webp" download>Ducky status screenshot</a>
+          <a class="btn btn-sm" href="/images/focusrun.webp" download>Running session screenshot</a>
+        </div>
+
+        <h2>Press contact</h2>
+        <p>Email <a href={`mailto:${SITE.email}?subject=Quacked%20In%20press`}>{SITE.email}</a> for interviews, early access, or additional assets.</p>
+        <p style="font-size:.9rem; color:var(--ink-muted)"><Icon name="check" class="inline-icon" /> Please don’t alter the app icon or imply Apple endorsement. Quacked In is not affiliated with Apple Inc.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

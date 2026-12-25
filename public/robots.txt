@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quackedin.surge.sh/sitemap-index.xml

@@ -1,0 +1,32 @@
+---
+import { NAV_LINKS, SITE } from '../data/site';
+---
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+      <img src="/images/app-icon.png" alt="" width="44" height="44" />
+      <span class="brand-text">Quacked In<small>Study Timer</small></span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        {NAV_LINKS.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-sm" href="/download/">Join the waitlist</a>
+      <details class="menu-toggle">
+        <summary aria-label="Open menu"><span></span></summary>
+        <div class="mobile-panel">
+          {NAV_LINKS.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+          <a class="btn btn-sm" href="/download/">Join the waitlist</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

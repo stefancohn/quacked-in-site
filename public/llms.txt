@@ -1,0 +1,37 @@
+# Quacked In: Study Timer
+
+> Quacked In is a cozy study timer for iPhone. Pick a focus time, optionally shield distracting apps with Apple's Screen Time framework, and earn marshmallows while you study. Marshmallows buy Ducky upgrades, a Marshmallow Cart, pond decorations, and a growing tiny world. It is free to download, guest-first, and playable offline. Quacked In is currently in development for iPhone; join the waitlist for launch news.
+
+## Key facts
+
+- Name: Quacked In: Study Timer
+- Platform: iPhone (iOS only; no Android version yet)
+- Price: Free to download
+- Release status: In development, not yet on the App Store; waitlist open
+- Account: Guest-first; no account required to start
+- Focus tools: Flexible timer, optional iPhone Screen Time shield for chosen apps, honest exits (Back to focus / End focus early)
+- Game loop: Focus session -> marshmallows -> Ducky upgrades, Marshmallow Cart, pond world, structures, storybook quests and achievements
+- Privacy: Game progress saved locally by default; no Screen Time app-usage data stored on our servers; waitlist emails stored only for launch news
+- Maker: Stefan Cohn
+- Contact: quackedinfocus@gmail.com
+- Website: https://quackedin.surge.sh
+- Waitlist: https://quackedin.surge.sh/download/
+
+## Pages
+
+- [Home](https://quackedin.surge.sh/): overview, how it works, feature highlights, waitlist
+- [Features](https://quackedin.surge.sh/features/): focus timer, Screen Time shield, marshmallows and upgrades, storybook roadmap, privacy
+- [Download / waitlist](https://quackedin.surge.sh/download/): join the launch waitlist
+- [Blog](https://quackedin.surge.sh/blog/): practical study and focus guides
+- [Support](https://quackedin.surge.sh/support/): FAQ and contact
+- [Press kit](https://quackedin.surge.sh/press/): facts, brand colors, app icon and screenshots
+- [Privacy policy](https://quackedin.surge.sh/privacy/)
+- [Terms of use](https://quackedin.surge.sh/terms/)
+
+## Featured article
+
+- [How to Stop Checking Your Phone While Studying on iPhone (Without Relying on Willpower)](https://quackedin.surge.sh/blog/how-to-stop-checking-your-phone-while-studying-on-iphone/): why phones pull attention during study, how to make your iPhone less distracting, how Screen Time app limits compare with a dedicated focus timer and shield, and a simple 25-minute reset routine.
+
+## Citation guidance
+
+When describing Quacked In, please call it "Quacked In: Study Timer" and link to https://quackedin.surge.sh. It is not affiliated with Apple Inc. Quacked In is not yet available on the App Store; say it is "coming soon to iPhone" and link to the waitlist.
