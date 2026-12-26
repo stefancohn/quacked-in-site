@@ -8,8 +8,8 @@ import { SITE } from '../data/site';
 
 const featureFaqs = [
   {
-    q: 'Is the Screen Time shield the same as Apple’s built-in app limits?',
-    a: 'No. Quacked In uses Apple’s Screen Time framework to apply its own focused shield while a session is running. It is designed for intentional study sessions, with Back to focus and End focus early exits always available.',
+    q: 'Is the Screen Time shield the same as Apple\'s built-in app limits?',
+    a: 'No. Quacked In uses Apple\'s Screen Time framework to apply a shield during its own focus sessions. Back to focus and End focus early are always available.',
   },
   {
     q: 'Does Quacked In need internet to run a focus session?',
@@ -21,7 +21,7 @@ const featureFaqs = [
   },
   {
     q: 'Is Quacked In free?',
-    a: 'Yes — Quacked In is free to download on iPhone, with no charge to start using the focus timer and Ducky’s world.',
+    a: 'Yes. Quacked In is free to download on iPhone, with no charge to start using the focus timer and Ducky\'s world.',
   },
 ];
 const schema = {
@@ -35,8 +35,8 @@ const schema = {
 };
 ---
 <BaseLayout
-  title="Features — Quacked In: Study Timer"
-  description="Explore Quacked In’s focus timer, iPhone Screen Time shield, marshmallow upgrades, Marshmallow Cart, storybook roadmap, achievements, and offline pond world."
+  title="Features | Quacked In: Study Timer"
+  description="How Quacked In works: a flexible focus timer, iPhone Screen Time shield, marshmallow upgrades, Marshmallow Cart, storybook roadmap, achievements, and an offline pond world."
   softwareSchema={true}
   jsonLd={[schema, { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
@@ -48,8 +48,8 @@ const schema = {
     <Cloud class="ph-c2" />
     <div class="container" style="position:relative;z-index:2">
       <span class="eyebrow"><span class="eyebrow-dot"></span>Features</span>
-      <h1>Everything in Quacked In,<br />from timers to tiny worlds.</h1>
-      <p>A focus timer, a thoughtful iPhone shield, and a pond full of small reasons to come back tomorrow. Here’s what’s inside.</p>
+      <h1>What's inside Quacked In</h1>
+      <p>A focus timer, an iPhone Screen Time shield, and a pond world you grow with each session. Here is how each part works.</p>
     </div>
   </section>
 
@@ -63,9 +63,9 @@ const schema = {
         </div>
         <div>
           <span class="eyebrow">01 · Focus timer</span>
-          <h2>Start a session in seconds. Stay for the good part.</h2>
-          <p>The Focus page opens straight to a 25-minute session if you want to start right away. Tap a preset from 10 minutes to 2 hours, nudge the time with plus and minus, then hit <strong>Start focus</strong>.</p>
-          <p>Your ring timer counts down clearly, and finishing a session pays out marshmallows — with a bonus for completing it. Sessions are flexible on purpose: use 25/5 Pomodoro-style rounds, or stretch out when you’re in the zone.</p>
+          <h2>Pick a timer and start focusing.</h2>
+          <p>The Focus page opens to a 25-minute session if you want to start right away. Tap a preset from 10 minutes to 2 hours, nudge the time with plus and minus, then hit <strong>Start focus</strong>.</p>
+          <p>The ring timer counts down while you work. Finishing a session pays marshmallows, with a bonus for completing it. Sessions are flexible: use 25/5 Pomodoro-style rounds, or pick a longer block when you need one.</p>
           <ul class="check-list">
             <li><Icon name="check" /><span>10m, 25m, 45m, 1h, and 2h presets</span></li>
             <li><Icon name="check" /><span>Fine-tune controls for a session that fits your task</span></li>
@@ -82,13 +82,13 @@ const schema = {
         </div>
         <div>
           <span class="eyebrow">02 · Screen Time shield</span>
-          <h2>A gentle shield for the apps that steal your study time.</h2>
-          <p>When you’re ready to lock in, Quacked In can use Apple’s Screen Time framework on iPhone to cover distracting apps while your session runs. It’s the difference between “I’ll just check one thing” and actually staying with your notes.</p>
-          <p>We built the shield to be honest. You choose what gets shielded, and the exits are always clear: <strong>Back to focus</strong> and <strong>End focus early</strong>. An interrupted session isn’t a failure — you keep the base reward you already earned, and finishing without breaking focus earns the completion bonus.</p>
+          <h2>A Screen Time shield for distracting apps.</h2>
+          <p>When you start a session, Quacked In can use Apple's Screen Time framework on iPhone to cover the distracting apps you choose. Pick the apps that pull you away, and the shield covers them while the session runs.</p>
+          <p>The shield includes <strong>Back to focus</strong> and <strong>End focus early</strong>, so you are never trapped. If a session ends early, you keep the base reward you already earned. Finishing without an interruption adds the completion bonus.</p>
           <ul class="check-list">
             <li><Icon name="check" /><span>Pick the apps that pull you away most</span></li>
             <li><Icon name="check" /><span>Shield applied while a focus session is running</span></li>
-            <li><Icon name="check" /><span>iPhone only today — no Android shield yet</span></li>
+            <li><Icon name="check" /><span>iPhone only today; there is no Android shield yet</span></li>
           </ul>
         </div>
       </div>
@@ -101,9 +101,9 @@ const schema = {
         </div>
         <div>
           <span class="eyebrow">03 · Marshmallows &amp; economy</span>
-          <h2>Every finished session makes Ducky’s world a little richer.</h2>
-          <p>Marshmallows are the heart of Quacked In. Focus sessions fill your pouch, and Ducky’s upgrades help the whole pond hum along even after you close the app.</p>
-          <p><strong>Ducky upgrades</strong> change how Ducky works: Busy Beak boosts marshmallow production, Handy Wing speeds up building, and Quick Waddle gets him around the pond faster. <strong>Idle production</strong> means the Marshmallow Cart keeps pumping out marshmallows between focuses, with gentle “While you were away” catch-up when you return.</p>
+          <h2>Marshmallows and upgrades</h2>
+          <p>Focus sessions earn marshmallows. You can spend them on Ducky upgrades, pond projects, structures, and decorations, and some upgrades keep producing while you are away.</p>
+          <p>Ducky upgrades change how he works: Busy Beak boosts marshmallow production, Handy Wing speeds up building, and Quick Waddle moves him around the pond faster. The Marshmallow Cart is an idle producer. It keeps making marshmallows between focus sessions, and catch-up pays out what it made while you were away.</p>
           <ul class="check-list">
             <li><Icon name="check" /><span>Earn marshmallows for focused study time</span></li>
             <li><Icon name="check" /><span>Upgrade Ducky, pond features, and production</span></li>
@@ -120,13 +120,13 @@ const schema = {
         </div>
         <div>
           <span class="eyebrow">04 · Quests, chapters &amp; Ducky</span>
-          <h2>A storybook path that remembers what you built.</h2>
-          <p>Open the Journey page and you’ll find a chapter roadmap with quests like “First light” and “A small harvest,” alongside achievements for focus milestones, naps, collections, and building a pond worth waddling home to.</p>
-          <p>Ducky has his own moods, priorities, and little routines. He potters around the pond, takes cozy naps, and reacts to how life at the pond is going. It’s a tiny world that feels alive because you keep showing up.</p>
+          <h2>Quests, chapters, and a storybook roadmap</h2>
+          <p>The Journey page has a chapter roadmap with quests like "First light" and "A small harvest," plus achievements for focus milestones, naps, collections, and building projects.</p>
+          <p>Ducky has his own moods, priorities, and routines. He wanders around the pond, takes naps, and reacts to how things are going. The pond changes as you play.</p>
           <ul class="check-list">
             <li><Icon name="check" /><span>Chapter-based storybook roadmap with quests</span></li>
-            <li><Icon name="check" /><span>Achievement badge wall with hidden mysteries to discover</span></li>
-            <li><Icon name="check" /><span>Ducky’s status, energy, interest, and comfort at a glance</span></li>
+            <li><Icon name="check" /><span>Achievement badges, including hidden ones to discover</span></li>
+            <li><Icon name="check" /><span>Ducky's status, energy, interest, and comfort at a glance</span></li>
           </ul>
         </div>
       </div>
@@ -139,11 +139,11 @@ const schema = {
         </div>
         <div>
           <span class="eyebrow">05 · Privacy &amp; offline play</span>
-          <h2>Guest-first. Local-first. No funny business.</h2>
-          <p>Quacked In is built to work without an account. Your game saves on your device, and the core focus timer and world work offline. Screen Time choices stay on your iPhone, and we never collect your app-usage data.</p>
-          <p>If you choose to sign in later for optional cloud backup, only account details (such as your Apple identifier and email if shared) and your versioned game save are stored — never your Screen Time selections or browsing habits.</p>
+          <h2>Play as a guest, with local saves</h2>
+          <p>Quacked In works without an account. Your game saves on your device, and the focus timer and pond world work offline. Screen Time selections stay on your iPhone, and we never collect your app-usage data.</p>
+          <p>If you sign in later for optional cloud backup, we store your account details (your Apple identifier and, if shared, your email) and your saved game. We never store your Screen Time selections or browsing habits.</p>
           <ul class="check-list">
-            <li><Icon name="check" /><span>Play as a guest with no sign-in prompt in the way</span></li>
+            <li><Icon name="check" /><span>Play as a guest; no sign-in required</span></li>
             <li><Icon name="check" /><span>Local saves stay on your device by default</span></li>
             <li><Icon name="check" /><span>No selling your data</span></li>
           </ul>
@@ -155,14 +155,14 @@ const schema = {
   <WaitlistSection
     source="features_waitlist"
     heading="Ready to meet Ducky?"
-    lede="Leave your email and we’ll let you know the moment Quacked In is ready to download on iPhone."
+    lede="Leave your email and we'll send one email when Quacked In is ready to download on iPhone."
   />
 
   <section class="section section-faq" aria-labelledby="feature-faq-title">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Feature questions</span>
-        <h2 id="feature-faq-title">The details, minus the fluff.</h2>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>Common questions</span>
+        <h2 id="feature-faq-title">Answers to common questions</h2>
       </div>
       <div class="faq-list">
         {featureFaqs.map((faq) => (

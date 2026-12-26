@@ -7,7 +7,7 @@ export async function GET(context) {
   return rss({
     title: 'Quacked In Study Blog',
     description:
-      'Friendly, practical guides for focusing on your studies, putting your phone in its place, and building a study habit that sticks.',
+      'Practical guides to focusing on your studies, cutting down phone distractions, and building a study habit you can keep.',
     site: context.site ?? SITE.url,
     items: posts.map((post) => ({
       title: post.data.title,

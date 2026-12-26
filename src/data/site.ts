@@ -3,7 +3,7 @@ export const SITE = {
   shortName: 'Quacked In',
   url: 'https://quackedin.surge.sh',
   description:
-    'Quacked In is a cozy study timer for iPhone. Focus, shield distracting apps, and turn study sessions into marshmallows that grow Ducky’s tiny pond world.',
+    'Quacked In is a cozy study timer for iPhone. Finish a focus session, let Screen Time shield distracting apps, and earn marshmallows for Ducky\'s pond world.',
   email: 'quackedinfocus@gmail.com',
   waitlistApi: 'https://129.153.30.136.sslip.io/v1/waitlist',
   appStoreUrl: '',

@@ -1,6 +1,6 @@
 # Quacked In: Study Timer
 
-> Quacked In is a cozy study timer for iPhone. Pick a focus time, optionally shield distracting apps with Apple's Screen Time framework, and earn marshmallows while you study. Marshmallows buy Ducky upgrades, a Marshmallow Cart, pond decorations, and a growing tiny world. It is free to download, guest-first, and playable offline. Quacked In is currently in development for iPhone; join the waitlist for launch news.
+> Quacked In is a cozy study timer for iPhone. Pick a focus time, optionally shield distracting apps with Apple's Screen Time framework, and earn marshmallows while you study. Spend them on Ducky upgrades, a Marshmallow Cart, pond decorations, and a pond world that grows as you play. It is free to download, does not require an account to start, and works offline. Quacked In is in development for iPhone; join the waitlist for launch news.
 
 ## Key facts
 

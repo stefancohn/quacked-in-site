@@ -7,6 +7,7 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   build: { format: 'directory' },
   markdown: {
+    smartypants: false,
     shikiConfig: { theme: 'github-light', wrap: true },
   },
 });

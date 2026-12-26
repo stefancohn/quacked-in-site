@@ -13,7 +13,7 @@ const schema = {
   '@type': 'Blog',
   '@id': `${SITE.url}/blog/#blog`,
   name: 'Quacked In Study Blog',
-  description: 'Friendly, practical guides for focusing on your studies, putting your phone in its place, and building a study habit that sticks.',
+  description: 'Practical guides to focusing on your studies, cutting down phone distractions, and building a study habit you can keep.',
   url: `${SITE.url}/blog/`,
   publisher: { '@id': `${SITE.url}/#organization` },
   blogPost: posts.map((post) => ({
@@ -25,8 +25,8 @@ const schema = {
 };
 ---
 <BaseLayout
-  title="Study Blog — Quacked In: Study Timer"
-  description="Practical, friendly guides for focusing on your studies, cutting phone distractions, and building a study habit that actually sticks."
+  title="Study Blog | Quacked In: Study Timer"
+  description="Practical guides to focusing on your studies, cutting down phone distractions, and building a study habit you can keep."
   jsonLd={[schema, { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
@@ -37,8 +37,8 @@ const schema = {
     <Cloud class="ph-c2" />
     <div class="container" style="position:relative;z-index:2">
       <span class="eyebrow"><span class="eyebrow-dot"></span>The Quacked In blog</span>
-      <h1>Study smarter, scroll less,<br />and grow something nice.</h1>
-      <p>Friendly, practical guides for focusing on your studies, putting your phone in its place, and building a study habit that doesn’t feel like punishment.</p>
+      <h1>How to study when<br />your phone is right there.</h1>
+      <p>Short, practical guides about studying with a phone nearby: how to focus, cut distractions, and keep a study habit going.</p>
     </div>
   </section>
 

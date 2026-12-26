@@ -33,7 +33,7 @@ const { source = 'site' } = Astro.props;
     <input id={`waitlist-website-${source}`} type="text" name="website" tabindex="-1" autocomplete="off" />
   </div>
   <p class="waitlist-note" id={`waitlist-note-${source}`}>
-    No spam — just the launch email. We store your email only to send launch news. See our <a href="/privacy/">privacy policy</a>.
+    No spam. We store your email only to send launch news. See our <a href="/privacy/">privacy policy</a>.
   </p>
   <div class="form-status" role="status" aria-live="polite" data-waitlist-status></div>
 </form>
@@ -100,27 +100,27 @@ const { source = 'site' } = Astro.props;
         }
         if (response.status === 201) {
           succeeded = true;
-          show('success', 'You’re on the list! Keep an eye on your inbox — we’ll email you when Quacked In is ready for iPhone.');
-          button.textContent = 'You’re on the list';
+          show('success', 'You\'re on the list. We\'ll email you when Quacked In is ready for iPhone.');
+          button.textContent = 'You\'re on the list';
           button.disabled = true;
           input.disabled = true;
           return;
         }
         if (response.status === 409 || data.code === 'already_joined') {
-          show('info', 'You’re already on the waitlist — we’ve got your email saved and we’ll be in touch.');
+          show('info', 'You\'re already on the waitlist. We have your email saved and will let you know when Quacked In launches.');
           return;
         }
         if (response.status === 400 || data.code === 'invalid_email') {
           input.setAttribute('aria-invalid', 'true');
-          show('error', 'That email doesn’t look right. Check it and try again?');
+          show('error', 'That email doesn\'t look right. Check it and try again?');
           input.focus();
         } else if (response.status === 429) {
-          show('error', 'That was a lot of tries! Give it a minute and then try again.');
+          show('error', 'Too many tries in a row. Wait a minute and try again.');
         } else {
-          show('error', 'Something went wrong on our end. Please try again in a moment, or email us at quackedinfocus@gmail.com.');
+          show('error', 'Something went wrong on our end. Try again in a moment, or email us at quackedinfocus@gmail.com.');
         }
       } catch {
-        show('error', 'Couldn’t reach the waitlist right now. Check your connection and try again — or email quackedinfocus@gmail.com.');
+        show('error', 'Couldn\'t reach the waitlist right now. Check your connection and try again, or email quackedinfocus@gmail.com.');
       } finally {
         if (!succeeded) {
           button.disabled = false;

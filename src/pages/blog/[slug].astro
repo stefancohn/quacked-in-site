@@ -95,7 +95,7 @@ const jsonLd = [
         <article class="article-body">
           {post.data.keyTakeaways.length > 0 && (
             <div class="takeaways">
-              <h2>Key takeaways</h2>
+              <h2>What to remember</h2>
               <ul>
                 {post.data.keyTakeaways.map((item) => (
                   <li><Icon name="check" /><span>{item}</span></li>
@@ -125,7 +125,7 @@ const jsonLd = [
         <aside class="article-aside" aria-label="Article sidebar">
           <div class="aside-card">
             <h3>Try Quacked In</h3>
-            <p>A cozy study timer for iPhone that turns focus sessions into marshmallows and a tiny pond world.</p>
+            <p>A cozy study timer for iPhone. Focus sessions earn marshmallows you spend on Ducky's pond world.</p>
             <a class="btn" href="/download/">Join the waitlist</a>
           </div>
           <div class="aside-card">
@@ -146,6 +146,6 @@ const jsonLd = [
     source="blog_waitlist"
     eyebrow="Coming soon to iPhone"
     heading="Put your study timer to work."
-    lede="Join the waitlist and we’ll send one email when Quacked In is ready to download on iPhone."
+    lede="Join the waitlist and we'll send one email when Quacked In is ready to download on iPhone."
   />
 </BaseLayout>

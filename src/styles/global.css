@@ -306,7 +306,7 @@ a:hover {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 18px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -317,11 +317,16 @@ a:hover {
   font-size: 1.02rem;
   text-decoration: none;
   color: var(--ink);
-  padding: 6px 2px;
-  border-bottom: 2px solid transparent;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 .nav-links a:hover {
-  border-bottom-color: var(--ink);
+  background: var(--sky-50);
+}
+.nav-links a.is-active {
+  background: var(--butter);
+  color: var(--ink);
 }
 .nav-actions {
   display: flex;
@@ -398,6 +403,10 @@ a:hover {
 }
 .mobile-panel a:hover {
   background: var(--sky-50);
+}
+.mobile-panel a.is-active {
+  background: var(--butter);
+  color: var(--ink);
 }
 .mobile-panel .btn {
   margin-top: 6px;
