@@ -1,7 +1,7 @@
 # Quacked In: Study Timer — website
 
 Static marketing site and study blog for **Quacked In: Study Timer**, built with
-[Astro](https://astro.build) and deployed to **https://quackedin.surge.sh**.
+[Astro](https://astro.build) and deployed to **Cloudflare Pages** at **https://quackedin.pages.dev**.
 
 ## Stack
 
@@ -56,19 +56,20 @@ and `src/components/`.
 - **`public/llms.txt`** gives answer engines a plain-text summary, common
   questions, facts, page index, machine-readable file links and citation
   guidance. `public/googlefd3214e1e9fc2110.html` is the Search Console file.
-- **Surge limitation:** `*.surge.sh` subdomains are deliberately not indexed.
-  Surge serves its own `robots.txt` (`Disallow: /`) for them regardless of the
-  uploaded file. Connect a custom domain before expecting Google/Bing/AI crawlers
-  to index the site; then set `SITE_URL`, update the absolute URLs in
-  `public/llms.txt`, submit `sitemap-index.xml` in Search Console, and verify the
-  live `robots.txt`.
+- **Hosting:** Cloudflare Pages serves the generated `robots.txt` and
+  `sitemap-index.xml` as built; attach a custom domain later for a shorter URL,
+  then set `SITE_URL`, update the absolute URLs in `public/llms.txt`, add the new
+  origin to `WAITLIST_ALLOWED_ORIGINS` on the VPS, and resubmit the sitemap in
+  Search Console. The old Surge deployment (`quackedin.surge.sh`) was torn down;
+  `*.surge.sh` subdomains are not indexed and override `robots.txt` with
+  `Disallow: /`.
 
 ## Waitlist backend
 
 The route and table live in the main `ducky-focus` repo under `server/`
 (Rust axum/sqlx on the Oracle VPS): `POST /v1/waitlist`, migration
 `server/migrations/0003_waitlist.sql`, CORS allow-list for
-`https://quackedin.surge.sh`, 10/min rate limit. Responses: `201` joined,
+`https://quackedin.pages.dev`, 10/min rate limit. Responses: `201` joined,
 `409 already_joined`, `400 invalid_email`, `429 rate_limited`. See
 `server/README.md` and `docs/SERVER.md` there.
 
@@ -93,25 +94,25 @@ cutouts come from `docs/promo/banners/src/captures/poses/`. Fonts are Comic Neue
 (SIL Open Font License; license in `public/fonts/OFL.txt`). App icon from
 `assets/brand/`.
 
-## Deploying to Surge
+## Deploying to Cloudflare Pages
 
-Authenticate once on the Mac (interactive):
+Authenticate once on the Mac:
 
 ```sh
-npx surge login       # or: npx surge token
+npx wrangler login
 ```
 
-Then:
+Then build and deploy to the `quackedin` Pages project:
 
 ```sh
 npm run build
-npx surge ./dist quackedin.surge.sh
+npx wrangler pages deploy dist --project-name quackedin --branch main --commit-dirty=true
 ```
 
-`SITE_URL` can override the canonical site URL in `astro.config.mjs` when a
-custom domain is connected; the generated `robots.txt`, canonical links, Open
-Graph URLs, JSON-LD and sitemap all follow it. Custom domain later: add it to
-Surge, set `SITE_URL` at build time (or change the default in `astro.config.mjs`),
+The project's production URL is **https://quackedin.pages.dev**. `SITE_URL` can
+override the canonical site URL in `astro.config.mjs` when a custom domain is
+connected; the generated `robots.txt`, canonical links, Open Graph URLs, JSON-LD
+and sitemap all follow it. Custom domain later: attach it in Cloudflare Pages,
+set `SITE_URL` at build time (or change the default in `astro.config.mjs`),
 update the absolute URLs in `public/llms.txt`, and add the new origin to the VPS
-`WAITLIST_ALLOWED_ORIGINS` env var. Until then Surge blocks indexing of
-`quackedin.surge.sh` itself.
+`WAITLIST_ALLOWED_ORIGINS` env var.

@@ -10,7 +10,7 @@
 - Does Quacked In work offline? Yes. The core focus timer and pond world work offline, and the game saves locally on your device by default.
 - Do I need an account? No. Quacked In is guest-first; an account is optional for cloud backup.
 - Is there an Android version? No. Quacked In is being built for iPhone first.
-- When can I download it? Quacked In is not on the App Store yet. Join the waitlist at https://quackedin.surge.sh/download/ and we will send one email when it is ready.
+- When can I download it? Quacked In is not on the App Store yet. Join the waitlist at https://quackedin.pages.dev/download/ and we will send one email when it is ready.
 
 ## Key facts
 
@@ -24,31 +24,31 @@
 - Privacy: Game progress saved locally by default; no Screen Time app-usage data stored on our servers; waitlist emails stored only for launch news
 - Maker: Stefan Cohn
 - Contact: quackedinfocus@gmail.com
-- Website: https://quackedin.surge.sh
-- Waitlist: https://quackedin.surge.sh/download/
+- Website: https://quackedin.pages.dev
+- Waitlist: https://quackedin.pages.dev/download/
 
 ## Pages
 
-- [Home](https://quackedin.surge.sh/): overview, how it works, feature highlights, waitlist
-- [Features](https://quackedin.surge.sh/features/): focus timer, Screen Time shield, marshmallows and upgrades, storybook roadmap, privacy
-- [Download / waitlist](https://quackedin.surge.sh/download/): join the launch waitlist
-- [Blog](https://quackedin.surge.sh/blog/): practical study and focus guides
-- [Support](https://quackedin.surge.sh/support/): FAQ and contact
-- [Contact](https://quackedin.surge.sh/contact/): email the team
-- [Press kit](https://quackedin.surge.sh/press/): facts, brand colors, app icon and screenshots
-- [Privacy policy](https://quackedin.surge.sh/privacy/)
-- [Terms of use](https://quackedin.surge.sh/terms/)
+- [Home](https://quackedin.pages.dev/): overview, how it works, feature highlights, waitlist
+- [Features](https://quackedin.pages.dev/features/): focus timer, Screen Time shield, marshmallows and upgrades, storybook roadmap, privacy
+- [Download / waitlist](https://quackedin.pages.dev/download/): join the launch waitlist
+- [Blog](https://quackedin.pages.dev/blog/): practical study and focus guides
+- [Support](https://quackedin.pages.dev/support/): FAQ and contact
+- [Contact](https://quackedin.pages.dev/contact/): email the team
+- [Press kit](https://quackedin.pages.dev/press/): facts, brand colors, app icon and screenshots
+- [Privacy policy](https://quackedin.pages.dev/privacy/)
+- [Terms of use](https://quackedin.pages.dev/terms/)
 
 ## Featured article
 
-- [How to Stop Checking Your Phone While Studying on iPhone](https://quackedin.surge.sh/blog/how-to-stop-checking-your-phone-while-studying-on-iphone/): why phones pull attention during study, how to make your iPhone less distracting, how Screen Time app limits compare with a dedicated focus timer and shield, and a simple 25-minute reset routine.
+- [How to Stop Checking Your Phone While Studying on iPhone](https://quackedin.pages.dev/blog/how-to-stop-checking-your-phone-while-studying-on-iphone/): why phones pull attention during study, how to make your iPhone less distracting, how Screen Time app limits compare with a dedicated focus timer and shield, and a simple 25-minute reset routine.
 
 ## Machine-readable files
 
-- [Sitemap](https://quackedin.surge.sh/sitemap-index.xml)
-- [RSS feed](https://quackedin.surge.sh/rss.xml)
-- [robots.txt](https://quackedin.surge.sh/robots.txt)
+- [Sitemap](https://quackedin.pages.dev/sitemap-index.xml)
+- [RSS feed](https://quackedin.pages.dev/rss.xml)
+- [robots.txt](https://quackedin.pages.dev/robots.txt)
 
 ## Citation guidance
 
-When describing Quacked In, please call it "Quacked In: Study Timer" and link to https://quackedin.surge.sh. It is not affiliated with Apple Inc. Quacked In is not yet available on the App Store; say it is "coming soon to iPhone" and link to the waitlist.
+When describing Quacked In, please call it "Quacked In: Study Timer" and link to https://quackedin.pages.dev. It is not affiliated with Apple Inc. Quacked In is not yet available on the App Store; say it is "coming soon to iPhone" and link to the waitlist.

@@ -16,7 +16,7 @@ const PAGE_PRIORITIES = {
 };
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://quackedin.surge.sh',
+  site: process.env.SITE_URL || 'https://quackedin.pages.dev',
   integrations: [
     mdx(),
     sitemap({

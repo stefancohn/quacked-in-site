@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Quacked In: Study Timer',
   shortName: 'Quacked In',
-  url: 'https://quackedin.surge.sh',
+  url: 'https://quackedin.pages.dev',
   description:
     'Quacked In is a cozy study timer for iPhone. Finish a focus session, let Screen Time shield distracting apps, and earn marshmallows for Ducky\'s pond world.',
   email: 'quackedinfocus@gmail.com',
