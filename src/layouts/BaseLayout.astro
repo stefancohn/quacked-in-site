@@ -13,6 +13,8 @@ interface Props {
   softwareSchema?: boolean;
   jsonLd?: Record<string, unknown>[];
   bodyClass?: string;
+  keywords?: string;
+  author?: string;
 }
 const {
   title,
@@ -23,6 +25,8 @@ const {
   softwareSchema = false,
   jsonLd = [],
   bodyClass = '',
+  keywords = SITE.keywords,
+  author = SITE.author,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
@@ -33,15 +37,29 @@ const organization = {
   '@type': 'Organization',
   '@id': `${SITE.url}/#organization`,
   name: SITE.shortName,
+  alternateName: SITE.name,
   url: SITE.url,
-  logo: `${SITE.url}/images/app-icon.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE.url}/images/app-icon.png`,
+    width: 512,
+    height: 512,
+  },
+  description: SITE.description,
   email: SITE.email,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: SITE.email,
+    availableLanguage: 'English',
+  },
 };
 const website = {
   '@type': 'WebSite',
   '@id': `${SITE.url}/#website`,
   url: SITE.url,
   name: SITE.name,
+  alternateName: SITE.shortName,
   description: SITE.description,
   publisher: { '@id': `${SITE.url}/#organization` },
   inLanguage: 'en',
@@ -76,6 +94,8 @@ const software = {
     priceCurrency: 'USD',
   },
   publisher: { '@id': `${SITE.url}/#organization` },
+  isAccessibleForFree: true,
+  keywords: SITE.keywords,
 };
 const graph = [organization, website, ...(softwareSchema ? [software] : []), ...jsonLd];
 ---
@@ -86,11 +106,22 @@ const graph = [organization, website, ...(softwareSchema ? [software] : []), ...
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={author} />
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#c9e9fc" />
+    <meta name="application-name" content={SITE.shortName} />
+    <meta name="apple-mobile-web-app-title" content={SITE.shortName} />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -98,10 +129,12 @@ const graph = [organization, website, ...(softwareSchema ? [software] : []), ...
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name} preview`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={`${SITE.name} preview`} />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

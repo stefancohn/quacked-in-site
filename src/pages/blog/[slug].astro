@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const dateFmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const pubDate = dateFmt.format(post.data.pubDate);
 const url = `${SITE.url}/blog/${post.id}/`;
 
@@ -31,6 +31,9 @@ const jsonLd = [
     mainEntityOfPage: url,
     image: `${SITE.url}/og-blog.png`,
     articleSection: post.data.category,
+    keywords: post.data.keywords.join(', '),
+    timeRequired: 'PT8M',
+    isPartOf: { '@type': 'Blog', '@id': `${SITE.url}/blog/#blog` },
     inLanguage: 'en',
   },
   {
@@ -54,11 +57,29 @@ const jsonLd = [
         },
       ]
     : []),
+  ...(post.data.howTo.length
+    ? [
+        {
+          '@type': 'HowTo',
+          '@id': `${url}#how-to-25-minute-routine`,
+          name: 'A simple 25-minute reset routine for iPhone',
+          description: 'A step-by-step 25-minute study reset using an iPhone timer and Screen Time focus.',
+          totalTime: 'PT25M',
+          step: post.data.howTo.map((step, index) => ({
+            '@type': 'HowToStep',
+            position: index + 1,
+            name: step.name,
+            text: step.text,
+          })),
+        },
+      ]
+    : []),
 ];
 ---
 <BaseLayout
-  title={post.data.title}
+  title={post.data.seoTitle ?? post.data.title}
   description={post.data.description}
+  keywords={post.data.keywords.length ? post.data.keywords.join(', ') : undefined}
   image="/og-blog.png"
   ogType="article"
   jsonLd={jsonLd}

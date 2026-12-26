@@ -5,8 +5,16 @@ import Icon from '../components/Icon.astro';
 import { SITE } from '../data/site';
 ---
 <BaseLayout
-  title="Contact | Quacked In"
-  description="Get in touch with the Quacked In: Study Timer team by email."
+  title="Contact | Quacked In: Study Timer"
+  description="Contact the Quacked In: Study Timer team for questions, press, waitlist removal, or feedback by email."
+  keywords="contact Quacked In, Quacked In support email, study timer contact"
+  jsonLd={[
+    { '@type': 'ContactPage', '@id': `${SITE.url}/contact/#page`, name: 'Contact Quacked In: Study Timer', description: 'Get in touch with the Quacked In: Study Timer team by email.', url: `${SITE.url}/contact/` },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE.url}/contact/` },
+    ] },
+  ]}
 >
   <section class="page-hero">
     <Cloud class="ph-c1" />

@@ -2,6 +2,16 @@
 
 > Quacked In is a cozy study timer for iPhone. Pick a focus time, optionally shield distracting apps with Apple's Screen Time framework, and earn marshmallows while you study. Spend them on Ducky upgrades, a Marshmallow Cart, pond decorations, and a pond world that grows as you play. It is free to download, does not require an account to start, and works offline. Quacked In is in development for iPhone; join the waitlist for launch news.
 
+## Common questions
+
+- What is Quacked In? Quacked In: Study Timer is a cozy study timer for iPhone with a small pond-world game. Focus sessions earn marshmallows you spend on Ducky upgrades, pond projects, structures, and decorations.
+- Is Quacked In free? Yes. Quacked In is free to download on iPhone, with no charge to start using the focus timer and Ducky's world.
+- Does Quacked In block distracting apps? On iPhone, Quacked In can use Apple's Screen Time framework to shield the apps you choose during a focus session. It is a study aid, not a parental-control tool. Back to focus and End focus early are always available.
+- Does Quacked In work offline? Yes. The core focus timer and pond world work offline, and the game saves locally on your device by default.
+- Do I need an account? No. Quacked In is guest-first; an account is optional for cloud backup.
+- Is there an Android version? No. Quacked In is being built for iPhone first.
+- When can I download it? Quacked In is not on the App Store yet. Join the waitlist at https://quackedin.surge.sh/download/ and we will send one email when it is ready.
+
 ## Key facts
 
 - Name: Quacked In: Study Timer
@@ -9,7 +19,7 @@
 - Price: Free to download
 - Release status: In development, not yet on the App Store; waitlist open
 - Account: Guest-first; no account required to start
-- Focus tools: Flexible timer, optional iPhone Screen Time shield for chosen apps, honest exits (Back to focus / End focus early)
+- Focus tools: Flexible timer from 10 minutes to 2 hours, optional iPhone Screen Time shield for chosen apps, honest exits (Back to focus / End focus early)
 - Game loop: Focus session -> marshmallows -> Ducky upgrades, Marshmallow Cart, pond world, structures, storybook quests and achievements
 - Privacy: Game progress saved locally by default; no Screen Time app-usage data stored on our servers; waitlist emails stored only for launch news
 - Maker: Stefan Cohn
@@ -24,13 +34,20 @@
 - [Download / waitlist](https://quackedin.surge.sh/download/): join the launch waitlist
 - [Blog](https://quackedin.surge.sh/blog/): practical study and focus guides
 - [Support](https://quackedin.surge.sh/support/): FAQ and contact
+- [Contact](https://quackedin.surge.sh/contact/): email the team
 - [Press kit](https://quackedin.surge.sh/press/): facts, brand colors, app icon and screenshots
 - [Privacy policy](https://quackedin.surge.sh/privacy/)
 - [Terms of use](https://quackedin.surge.sh/terms/)
 
 ## Featured article
 
-- [How to Stop Checking Your Phone While Studying on iPhone (Without Relying on Willpower)](https://quackedin.surge.sh/blog/how-to-stop-checking-your-phone-while-studying-on-iphone/): why phones pull attention during study, how to make your iPhone less distracting, how Screen Time app limits compare with a dedicated focus timer and shield, and a simple 25-minute reset routine.
+- [How to Stop Checking Your Phone While Studying on iPhone](https://quackedin.surge.sh/blog/how-to-stop-checking-your-phone-while-studying-on-iphone/): why phones pull attention during study, how to make your iPhone less distracting, how Screen Time app limits compare with a dedicated focus timer and shield, and a simple 25-minute reset routine.
+
+## Machine-readable files
+
+- [Sitemap](https://quackedin.surge.sh/sitemap-index.xml)
+- [RSS feed](https://quackedin.surge.sh/rss.xml)
+- [robots.txt](https://quackedin.surge.sh/robots.txt)
 
 ## Citation guidance
 

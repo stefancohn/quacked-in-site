@@ -36,13 +36,17 @@ const faqs = [
 ];
 ---
 <BaseLayout
-  title="Support | Quacked In: Study Timer"
-  description="Answers to common questions about Quacked In: Study Timer, the waitlist, Screen Time shields, and how to reach us."
+  title="Support & FAQ | Quacked In: Study Timer"
+  description="Answers about Quacked In's iPhone study timer, Screen Time shield, waitlist, and support. Email us if you need help."
+  keywords="Quacked In support, study timer FAQ, Screen Time shield help, Quacked In waitlist, iPhone focus app support"
   jsonLd={[{
     '@type': 'FAQPage',
     '@id': `${SITE.url}/support/#faq`,
     mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  }]}
+  }, { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Support', item: `${SITE.url}/support/` },
+  ] }]}
 >
   <section class="page-hero">
     <Cloud class="ph-c1" />

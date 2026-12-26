@@ -1,6 +1,14 @@
 ---
 title: "How to Stop Checking Your Phone While Studying on iPhone (Without Relying on Willpower)"
+seoTitle: "How to Stop Checking Your Phone While Studying on iPhone"
 description: "A guide to keeping your iPhone from pulling you out of studying: why phones grab attention, how to set up your phone for study, and when a focus timer with a Screen Time shield helps."
+keywords:
+  - "stop checking phone while studying"
+  - "iPhone study timer"
+  - "Screen Time app limits"
+  - "Pomodoro technique"
+  - "phone distraction study tips"
+  - "study focus routine"
 pubDate: 2026-12-25
 author: "Quacked In Team"
 category: "Focus & Study"
@@ -22,6 +30,21 @@ faqs:
     a: "Quacked In is coming soon to iPhone. Join the waitlist on the website and we will send one email when it is ready to download."
   - q: "Is Quacked In free?"
     a: "Yes. Quacked In will be free to download on iPhone."
+howTo:
+  - name: "Pick one small task"
+    text: "Write one task for the session, such as review Chapter 4 notes, instead of a broad subject."
+  - name: "Set the phone up"
+    text: "Turn on Study Focus, open the timer or a study-timer app, and start a 25-minute session."
+  - name: "Put the task where you can see it"
+    text: "Open your notebook, textbook, or laptop before starting the timer."
+  - name: "Start the session and let the timer keep time"
+    text: "Do not check the clock every two minutes; that is just another way to reach for your phone."
+  - name: "Notice the urge to check"
+    text: "Pause, notice the urge without judging yourself, write a quick note if needed, and go back to the page."
+  - name: "Take a real break"
+    text: "Stand up, stretch, get water, or look out a window. Avoid turning the break into phone scrolling."
+  - name: "End with a win"
+    text: "Note what you finished, or spend the marshmallows Ducky earned."
 ---
 
 You sit down to study. You open your notes, read one sentence, and your hand is already reaching for your phone. Maybe you do not even decide to pick it up. It just happens.

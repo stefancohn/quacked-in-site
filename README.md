@@ -20,7 +20,7 @@ Static marketing site and study blog for **Quacked In: Study Timer**, built with
 | `/features/` | Deep feature explanations: focus timer, Screen Time shield, marshmallows/upgrades, storybook, privacy |
 | `/download/` | Stable waitlist/dispatch URL (swap CTA to App Store after launch) |
 | `/blog/` | Study blog index |
-| `/blog/[slug]/` | Article template with Article/FAQ/Breadcrumb JSON-LD, key takeaways, aside CTA |
+| `/blog/[slug]/` | Article template with BlogPosting/FAQPage/HowTo/Breadcrumb JSON-LD, key takeaways, aside CTA |
 | `/privacy/`, `/terms/` | Policies (effective 2026-12-25) |
 | `/support/`, `/contact/` | FAQ + email `quackedinfocus@gmail.com` |
 | `/press/` | Press facts, colors, app icon, screenshots, contact |
@@ -36,6 +36,32 @@ Blog posts live in `src/content/blog/*.md` with validated frontmatter
 Copy and page metadata live in `src/data/site.ts` and each page under
 `src/pages/`. Shared design tokens and components are in `src/styles/global.css`
 and `src/components/`.
+
+## SEO / AIEO
+
+- **`robots.txt` is generated** from `src/pages/robots.txt.ts` using the build's
+  `site` URL. It allows search engines and explicitly welcomes AI answer-engine
+  crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot,
+  PerplexityBot, Google-Extended, Applebot-Extended, CCBot) and points at
+  `sitemap-index.xml`.
+- **Sitemap** (`@astrojs/sitemap`) covers every indexable Astro route with
+  lastmod/changefreq/priority from `astro.config.mjs`; `404` stays out.
+- **`BaseLayout.astro`** emits per-page title, description, keywords, author,
+  robots directives (`index, follow, max-image-preview:large`; 404 is
+  `noindex, follow`), canonical, sitemap link, full Open Graph/Twitter cards, and
+  JSON-LD (`Organization`, `WebSite`, `MobileApplication` on app pages).
+- **Page JSON-LD:** home adds `FAQPage` + `HowTo`; features/support add
+  `FAQPage`; article adds `BlogPosting`, `FAQPage`, `HowTo` (25-minute reset) and
+  `BreadcrumbList`; contact adds `ContactPage`.
+- **`public/llms.txt`** gives answer engines a plain-text summary, common
+  questions, facts, page index, machine-readable file links and citation
+  guidance. `public/googlefd3214e1e9fc2110.html` is the Search Console file.
+- **Surge limitation:** `*.surge.sh` subdomains are deliberately not indexed.
+  Surge serves its own `robots.txt` (`Disallow: /`) for them regardless of the
+  uploaded file. Connect a custom domain before expecting Google/Bing/AI crawlers
+  to index the site; then set `SITE_URL`, update the absolute URLs in
+  `public/llms.txt`, submit `sitemap-index.xml` in Search Console, and verify the
+  live `robots.txt`.
 
 ## Waitlist backend
 
@@ -83,6 +109,9 @@ npx surge ./dist quackedin.surge.sh
 ```
 
 `SITE_URL` can override the canonical site URL in `astro.config.mjs` when a
-custom domain is connected. Custom domain later: add it to Surge, update
-`SITE_URL`, `public/robots.txt`, `public/llms.txt`, and the VPS
-`WAITLIST_ALLOWED_ORIGINS` env var.
+custom domain is connected; the generated `robots.txt`, canonical links, Open
+Graph URLs, JSON-LD and sitemap all follow it. Custom domain later: add it to
+Surge, set `SITE_URL` at build time (or change the default in `astro.config.mjs`),
+update the absolute URLs in `public/llms.txt`, and add the new origin to the VPS
+`WAITLIST_ALLOWED_ORIGINS` env var. Until then Surge blocks indexing of
+`quackedin.surge.sh` itself.

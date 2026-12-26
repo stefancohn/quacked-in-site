@@ -7,6 +7,9 @@ export const SITE = {
   email: 'quackedinfocus@gmail.com',
   waitlistApi: 'https://129.153.30.136.sslip.io/v1/waitlist',
   appStoreUrl: '',
+  author: 'Stefan Cohn',
+  keywords:
+    'Quacked In, study timer, focus timer for iPhone, Pomodoro timer, Screen Time study app, cozy study app, study timer app for iPhone',
 } as const;
 
 export const NAV_LINKS = [

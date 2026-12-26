@@ -7,7 +7,15 @@ import { SITE } from '../data/site';
 ---
 <BaseLayout
   title="Press Kit | Quacked In: Study Timer"
-  description="Press kit with brand assets, app icon, screenshots, facts, and contact details for Quacked In: Study Timer."
+  description="Press and creator kit for Quacked In: Study Timer, with app facts, brand colors, app icon, iPhone screenshots, and contact."
+  keywords="Quacked In press kit, study timer app assets, brand colors, app icon, iPhone app screenshots, Stefan Cohn"
+  jsonLd={[{
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Press kit', item: `${SITE.url}/press/` },
+    ],
+  }]}
 >
   <section class="page-hero">
     <Cloud class="ph-c1" />

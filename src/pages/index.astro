@@ -46,12 +46,26 @@ const appSchema = {
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
 };
+const howToSchema = {
+  '@type': 'HowTo',
+  '@id': `${SITE.url}/#how-it-works`,
+  name: 'How Quacked In: Study Timer works',
+  description: 'Pick a focus time, study while Screen Time shields distracting apps, earn marshmallows, and grow Ducky\'s pond world.',
+  totalTime: 'PT25M',
+  step: [
+    { '@type': 'HowToStep', position: 1, name: 'Pick your focus time', text: 'Choose a 10-minute session or a longer block that fits what you are studying.' },
+    { '@type': 'HowToStep', position: 2, name: 'Lock in and focus', text: 'Start the timer and let Screen Time cover the distracting apps you choose on iPhone.' },
+    { '@type': 'HowToStep', position: 3, name: 'Earn marshmallows', text: 'Finishing a session earns marshmallows for your pouch.' },
+    { '@type': 'HowToStep', position: 4, name: 'Grow Ducky\'s pond', text: 'Spend marshmallows on Ducky upgrades, pond projects, foundations, decorations, and other structures.' },
+  ],
+};
 ---
 <BaseLayout
-  title="Quacked In: Study Timer | Cozy focus timer for iPhone"
-  description="Quacked In is a cozy study timer for iPhone. Finish a focus session, let Screen Time shield distracting apps, and earn marshmallows for Ducky's pond world. Free to download."
+  title="Quacked In: Study Timer | Focus Timer for iPhone"
+  description="Quacked In is a cozy study timer for iPhone. Finish a focus session, shield distracting apps with Screen Time, and earn marshmallows for Ducky's pond world."
+  keywords="Quacked In, study timer, study timer for iPhone, focus timer, Pomodoro timer app, Screen Time shield, focus app for students, cozy study app"
   softwareSchema={true}
-  jsonLd={[appSchema]}
+  jsonLd={[appSchema, howToSchema]}
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-inner">

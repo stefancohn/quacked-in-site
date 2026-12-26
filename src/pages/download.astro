@@ -6,9 +6,14 @@ import WaitlistSection from '../components/WaitlistSection.astro';
 import { SITE } from '../data/site';
 ---
 <BaseLayout
-  title="Download | Quacked In: Study Timer"
-  description="Quacked In: Study Timer is coming soon to iPhone. Join the waitlist and we'll email you when it's ready to download."
+  title="Download Quacked In: Study Timer for iPhone | Waitlist"
+  description="Quacked In: Study Timer is coming soon to iPhone. Join the waitlist for the iPhone study timer and get one email when it launches."
+  keywords="Quacked In download, iPhone study timer waitlist, focus timer app for iPhone, Screen Time study timer, Quacked In launch"
   softwareSchema={true}
+  jsonLd={[{ '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Download', item: `${SITE.url}/download/` },
+  ] }]}
 >
   <section class="page-hero">
     <Cloud class="ph-c1" />
