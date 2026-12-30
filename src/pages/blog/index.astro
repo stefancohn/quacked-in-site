@@ -47,7 +47,7 @@ const schema = {
     <div class="container">
       <div class="blog-grid">
         {posts.map((post) => (
-          <a class="post-card" href={`/blog/${post.id}/`}>
+          <a class="post-card" href={`/blog/${post.id}/`} data-track="blog_post_click" data-track-location="blog_index" data-track-label={post.data.title}>
             <div class="post-card-media">
               <PhoneFrame src="/images/focus.webp" alt="" />
               <img class="ducky-mini" src="/images/ducky-wave.webp" alt="" width="640" height="640" loading="lazy" />
@@ -70,7 +70,7 @@ const schema = {
         <p style="font-family: var(--font-display); font-weight:700; font-size:1.15rem; color: var(--ink)">
           More study guides are on the way. Want a heads-up when a new one lands?
         </p>
-        <a class="btn" href="/download/">Join the waitlist</a>
+        <a class="btn" href="/download/" data-track="waitlist_cta_click" data-track-location="blog_index">Join the waitlist</a>
       </div>
     </div>
   </section>

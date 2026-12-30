@@ -35,7 +35,7 @@ import { SITE } from '../data/site';
         <p style="font-family: var(--font-display); font-weight:700; font-size: clamp(1.25rem, 3.6vw, 2rem); margin: 8px 0 22px">
           <a href={`mailto:${SITE.email}`} style="color: var(--ink)">{SITE.email}</a>
         </p>
-        <a class="btn btn-lg" href={`mailto:${SITE.email}`}>Send an email <Icon name="arrow" /></a>
+        <a class="btn btn-lg" href={`mailto:${SITE.email}`} data-track-location="contact_card">Send an email <Icon name="arrow" /></a>
         <p style="margin: 26px 0 0; color: var(--ink-muted); font-size: .94rem">
           For common questions, check <a href="/support/">Support</a> first. To remove your email from the waitlist, just mention "remove me" and the address you used.
         </p>

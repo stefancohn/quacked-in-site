@@ -10,7 +10,8 @@ Static marketing site and study blog for **Quacked In: Study Timer**, built with
   Next body stack) — no UI framework or client runtime except the waitlist form
 - Waitlist form posts JSON to the existing Oracle VPS API (`POST /v1/waitlist`,
   `https://129.153.30.136.sslip.io/v1/waitlist`); no secrets in this repo
-- Privacy-friendly: no analytics/tracking cookies, no third-party scripts
+- Analytics: Google Analytics 4 (`G-S14WMG6VPP`) loaded directly via gtag.js in
+  `BaseLayout.astro`; conversion events are sent with `gtag('event', ...)`
 
 ## Pages
 
@@ -72,6 +73,32 @@ The route and table live in the main `ducky-focus` repo under `server/`
 `https://quackedin.pages.dev`, 10/min rate limit. Responses: `201` joined,
 `409 already_joined`, `400 invalid_email`, `429 rate_limited`. See
 `server/README.md` and `docs/SERVER.md` there.
+
+## Analytics
+
+`src/layouts/BaseLayout.astro` loads the Google tag for GA4
+(`G-S14WMG6VPP`) and `src/scripts/analytics.ts` sets up delegated click/toggle
+listeners. Custom events sent to GA4 via `gtag('event', ...)`: 
+
+| Event | Parameters | Fires when |
+| --- | --- | --- |
+| `waitlist_cta_click` | `location` | Clicking a "Join the waitlist" link (header, mobile menu, footer, hero, blog) |
+| `cta_click` | `location`, `label` | Clicking other tracked marketing CTAs |
+| `blog_post_click` | `location`, `label` | Opening a post from the blog index |
+| `waitlist_form_start` | `form_source` | First keystroke in a waitlist email field |
+| `waitlist_submit` | `form_source` | Submitting a valid waitlist email |
+| `waitlist_signup` | `form_source`, `method` | Waitlist API returns `201` |
+| `waitlist_already_joined` | `form_source` | Waitlist API returns `409` |
+| `waitlist_error` | `form_source`, `reason` | `invalid_email`, `rate_limited`, `server_error` or `network_error` |
+| `email_click` | `location`, `link_url`, `link_text` | Clicking any `mailto:` link |
+| `file_download` | `location`, `file_name`, `link_text` | Clicking a press-kit `download` link |
+| `faq_open` | `faq_question` | Opening a FAQ accordion item |
+
+Elements opt in with `data-track="event_name"` plus optional
+`data-track-location` and `data-track-label`. In GA4, mark `waitlist_signup` as
+a Key event, and register `form_source`, `location`, `reason`, `method`, and
+`faq_question` as event-scoped custom dimensions to break events down by source
+and page placement.
 
 ## Development
 

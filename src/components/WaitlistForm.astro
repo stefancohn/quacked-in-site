@@ -39,6 +39,8 @@ const { source = 'site' } = Astro.props;
 </form>
 
 <script>
+  import { trackEvent } from '../scripts/analytics';
+
   const forms = document.querySelectorAll<HTMLFormElement>('[data-waitlist-form]');
   const setup = (form: HTMLFormElement) => {
     if (form.dataset.bound === '1') return;
@@ -48,6 +50,8 @@ const { source = 'site' } = Astro.props;
     const status = form.querySelector<HTMLElement>('[data-waitlist-status]');
     if (!input || !button || !status) return;
     const defaultLabel = button.textContent || 'Join the waitlist';
+    const formSource = form.dataset.source || 'site';
+    let formStarted = false;
 
     const show = (tone: 'success' | 'info' | 'error', text: string) => {
       status.className = `form-status is-visible is-${tone}`;
@@ -59,6 +63,10 @@ const { source = 'site' } = Astro.props;
       if (status.classList.contains('is-error')) {
         status.className = 'form-status';
         status.textContent = '';
+      }
+      if (!formStarted && input.value.trim()) {
+        formStarted = true;
+        trackEvent('waitlist_form_start', { form_source: formSource });
       }
     });
 
@@ -72,11 +80,12 @@ const { source = 'site' } = Astro.props;
         return;
       }
       input.setAttribute('aria-invalid', 'false');
+      trackEvent('waitlist_submit', { form_source: formSource });
       const params = new URLSearchParams(window.location.search);
       const honey = form.querySelector<HTMLInputElement>('input[name="website"]');
       const payload = {
         email,
-        source: form.dataset.source || 'site',
+        source: formSource,
         utm_source: params.get('utm_source') || undefined,
         utm_medium: params.get('utm_medium') || undefined,
         utm_campaign: params.get('utm_campaign') || undefined,
@@ -100,6 +109,7 @@ const { source = 'site' } = Astro.props;
         }
         if (response.status === 201) {
           succeeded = true;
+          trackEvent('waitlist_signup', { form_source: formSource, method: 'email' });
           show('success', 'You\'re on the list. We\'ll email you when Quacked In is ready for iPhone.');
           button.textContent = 'You\'re on the list';
           button.disabled = true;
@@ -107,19 +117,24 @@ const { source = 'site' } = Astro.props;
           return;
         }
         if (response.status === 409 || data.code === 'already_joined') {
+          trackEvent('waitlist_already_joined', { form_source: formSource });
           show('info', 'You\'re already on the waitlist. We have your email saved and will let you know when Quacked In launches.');
           return;
         }
         if (response.status === 400 || data.code === 'invalid_email') {
+          trackEvent('waitlist_error', { form_source: formSource, reason: 'invalid_email' });
           input.setAttribute('aria-invalid', 'true');
           show('error', 'That email doesn\'t look right. Check it and try again?');
           input.focus();
         } else if (response.status === 429) {
+          trackEvent('waitlist_error', { form_source: formSource, reason: 'rate_limited' });
           show('error', 'Too many tries in a row. Wait a minute and try again.');
         } else {
+          trackEvent('waitlist_error', { form_source: formSource, reason: 'server_error' });
           show('error', 'Something went wrong on our end. Try again in a moment, or email us at quackedinfocus@gmail.com.');
         }
       } catch {
+        trackEvent('waitlist_error', { form_source: formSource, reason: 'network_error' });
         show('error', 'Couldn\'t reach the waitlist right now. Check your connection and try again, or email quackedinfocus@gmail.com.');
       } finally {
         if (!succeeded) {

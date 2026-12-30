@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
-const updated = 'December 25, 2026';
+const updated = 'December 28, 2026';
+const gaMeasurementId = 'G-S14WMG6VPP';
 ---
 <BaseLayout
   title="Privacy Policy | Quacked In"
@@ -20,7 +21,8 @@ const updated = 'December 25, 2026';
         <h2>The short version</h2>
         <ul>
           <li>We only collect your email address if you choose to join the waitlist.</li>
-          <li>We do not sell your data, and we do not use advertising trackers on this website.</li>
+          <li>We use Google Analytics to understand how this website is visited and used, including clicks and waitlist form activity.</li>
+          <li>We do not sell your data, and we do not run targeted advertising on this website.</li>
           <li>The game is guest-first and playable without an account.</li>
           <li>Screen Time app selections and app-usage information stay on your iPhone and are not sent to us.</li>
         </ul>
@@ -30,7 +32,10 @@ const updated = 'December 25, 2026';
         <p>We do not share or sell waitlist emails. You can ask us to delete your email at any time by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, and we will remove it from the waitlist database.</p>
 
         <h2>Website hosting</h2>
-        <p>This website is a static site hosted by Surge. Like most web hosts, Surge may process basic technical request logs (such as IP address and browser type) to deliver and secure the site. We do not run third-party advertising or behavioral analytics scripts on this site.</p>
+        <p>This website is a static site hosted by Cloudflare Pages. Like most web hosts, Cloudflare may process basic technical request logs (such as IP address and browser type) to deliver and secure the site.</p>
+
+        <h2>Website analytics</h2>
+        <p>We use Google Analytics 4 (Google tag ID <code>{gaMeasurementId}</code>) to record how visitors use this website, such as pages viewed, buttons clicked, and whether a waitlist form is started or submitted. Google may set cookies or similar identifiers and process device, browser, approximate location, and usage information on our behalf. We use this only to understand how the site is found and used and to improve it. We do not use it to serve targeted advertising on this site.</p>
 
         <h2>The Quacked In app</h2>
         <p>Quacked In is designed to work without an account. Your pond world, marshmallows, upgrades, and focus progress are saved locally on your device. The core focus timer and world work offline.</p>
@@ -38,7 +43,7 @@ const updated = 'December 25, 2026';
         <p>Apple's Screen Time framework is used on-device to apply shields during focus sessions. Apple processes Screen Time data under its own privacy terms.</p>
 
         <h2>Cookies and tracking</h2>
-        <p>This website does not use advertising cookies or cross-site tracking pixels. The waitlist form works without setting a tracking cookie. If we add privacy-friendly analytics in the future, we will update this policy first.</p>
+        <p>This website uses Google Analytics, which may set cookies or similar identifiers to measure site usage as described above. The waitlist form still works if those cookies are blocked. We do not use cross-site advertising pixels on this site. If we add other analytics or tracking in the future, we will update this policy first.</p>
 
         <h2>Children</h2>
         <p>Quacked In is intended for students and general audiences and is not directed to children under 13. If you believe a child under 13 has submitted an email address to our waitlist, contact us and we will remove it.</p>

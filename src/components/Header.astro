@@ -35,7 +35,7 @@ const isActive = (href: string) => {
     </nav>
 
     <div class="nav-actions">
-      <a class="btn btn-sm" href="/download/">Join the waitlist</a>
+      <a class="btn btn-sm" href="/download/" data-track="waitlist_cta_click" data-track-location="header">Join the waitlist</a>
       <details class="menu-toggle">
         <summary aria-label="Open menu"><span></span></summary>
         <div class="mobile-panel">
@@ -51,7 +51,7 @@ const isActive = (href: string) => {
               </a>
             );
           })}
-          <a class="btn btn-sm" href="/download/">Join the waitlist</a>
+          <a class="btn btn-sm" href="/download/" data-track="waitlist_cta_click" data-track-location="mobile_menu">Join the waitlist</a>
         </div>
       </details>
     </div>
